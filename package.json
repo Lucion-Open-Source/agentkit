@@ -1,6 +1,6 @@
 {
   "name": "@lucion-open-source/agentkit",
-  "version": "0.0.0",
+  "version": "0.1.0-alpha.1",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
@@ -13,5 +13,16 @@
   },
   "devDependencies": {
     "typescript": "5.8.3"
-  }
+  },
+  "bin": {
+    "agentkit": "bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "examples",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md"
+  ]
 }
