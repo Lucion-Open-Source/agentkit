@@ -1,0 +1,11 @@
+{
+  "taskId": "T1",
+  "from": "Builder",
+  "to": "Reviewer",
+  "summary": "Build complete",
+  "nextAction": "Review",
+  "completed": [
+    "Build"
+  ],
+  "blockers": []
+}
