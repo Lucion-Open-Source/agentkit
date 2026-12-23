@@ -19,3 +19,9 @@ test('process validation and bounded input',()=>{
  rmSync(file);assert.equal(run(args).status,2);
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('process workflow validates bundled examples',()=>{
+ const result=run(['workflow','examples/AGENTS.md','examples/task.json','examples/context.json','examples/handoff.json']);
+ assert.equal(result.status,0,result.stderr);
+ assert.deepEqual(JSON.parse(result.stdout),{ok:true,diagnostics:[]});
+});
