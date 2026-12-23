@@ -33,9 +33,9 @@ A valid result means only that the supplied inputs satisfy the documented struct
 ```sh
 npm ci --ignore-scripts
 npm test
-node scripts/package-acceptance.mjs
+npm run test:package
 ```
 
 The test suite covers validation, CLI dispatch, process behavior, malformed and oversized inputs, workflow identity and package exports. The packaging check packs into a temporary directory, verifies a file allowlist and installs the tarball offline with lifecycle scripts disabled. It exercises the installed CLI and library without publishing anything.
 
-CI uses the pinned Node setup and checkout actions, a read-only repository token, and locked dependencies. Repository-level security settings and cross-platform acceptance remain separate release gates.
+CI uses pinned Node setup and checkout actions, a read-only repository token, locked dependencies and a Linux/macOS/Windows matrix on Node 22 and 24. Each matrix job runs tests and offline package acceptance. Repository-level security settings and successful final matrix results remain separate release gates.
