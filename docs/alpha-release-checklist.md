@@ -13,11 +13,14 @@ Candidate: **0.1.0-alpha.1** — source preview, not published.
 
 ## Repository controls (administrator verification required)
 
-- [ ] Enable a main-branch rule requiring pull requests, at least one approving review where a separate reviewer is available, all six CI matrix checks, and no force push or deletion. Require review of the latest changes. Verify effective rules actually protect main.
-- [ ] Verify private vulnerability reporting, available secret scanning, push protection and dependency alerts. Do not publish vulnerable details publicly.
+- [x] Main branch protected by the active [AgentKit Main Branch Protection ruleset](https://github.com/Lucion-Open-Source/agentkit/rules/30347854): one approving review, stale review dismissal, conversation resolution, strict checks for all six matrix jobs, no force pushes or deletions, squash-only merges, and no bypass actors. Verified through the GitHub API on December 23.
+- [ ] Obtain the independent approving review required by the ruleset; latest candidate changes must be reviewed.
+- [x] Repository administrator enabled private vulnerability reporting, dependency graph, Dependabot alerts/security updates and grouped updates, and Secret Protection (settings screenshot, December 23). Administrator confirmed saving push protection; the detailed state is not exposed through the integration.
+- [x] CodeQL default setup completed successfully ([setup workflow](https://github.com/Lucion-Open-Source/agentkit/actions/runs/51402875629)). This confirms setup, not a clean scan of the release candidate.
+- [ ] Confirm push protection remains enabled and inspect CodeQL/Dependabot/secret scanning findings before release. Do not publish vulnerable details publicly.
 - [ ] Confirm actual organization billing settings; standard GitHub-hosted runners on public repositories are free under GitHub’s published policy. No larger runners, paid products or publishing credentials are needed.
 
-Inspection on December 23: public repository; main reported `protected: false`; the visible rulesets list was empty. Detailed branch protection returned integration permission denied, and private vulnerability reporting and scanning settings were not exposed. No settings were changed.
+Inspection on December 23: the public repository now has an active default-branch ruleset and `main` reports `protected: true`. The user configured security settings in GitHub. Detailed alert and push-protection API endpoints remain unavailable to the integration; settings evidence and CodeQL setup are recorded above. The previous six-job run passed five checks; its macOS Node 22 job was cancelled while queued and restarted. The final synchronized candidate must pass its own complete matrix before merge.
 
 ## Authorization and delivery
 
