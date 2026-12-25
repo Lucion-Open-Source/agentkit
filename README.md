@@ -4,7 +4,7 @@
 
 AgentKit is an Apache-2.0 open-source project maintained by [Lucion Open Source](https://github.com/Lucion-Open-Source). It provides a small TypeScript validation library and command-line tool for repository instructions, task manifests, context references and structured handoffs.
 
-> **Project status:** Early development preview. The working implementation is being developed in [PR #1](https://github.com/Lucion-Open-Source/agentkit/pull/1) on `feat/f01-001-validation`. The default branch is the initial foundation until that work is reviewed and merged. No package has been published to npm.
+> **Project status:** Early development preview. The working implementation is on `main` and its interfaces are experimental. No package has been published to npm.
 
 ## Why AgentKit exists
 
@@ -28,10 +28,10 @@ These are structural checks, not a guarantee that instructions are safe, true or
 
 ## Try the development preview
 
-Requires Git, Node.js **22 or later**, and npm. Clone the preview branch to build the tool from source:
+Requires Git, Node.js **22 or later**, and npm. Clone the repository to build the tool from source:
 
 ```sh
-git clone --branch feat/f01-001-validation https://github.com/Lucion-Open-Source/agentkit.git
+git clone https://github.com/Lucion-Open-Source/agentkit.git
 cd agentkit
 npm ci --ignore-scripts
 npm test
@@ -107,11 +107,11 @@ AgentKit can be useful as a pre-review check or a CI step. Your team decides who
 
 ## Documentation and contributing
 
-- [Manifest reference](https://github.com/Lucion-Open-Source/agentkit/blob/feat/f01-001-validation/docs/manifest-reference.md) — field contracts, examples and errors.
-- [Architecture and security boundaries](https://github.com/Lucion-Open-Source/agentkit/blob/feat/f01-001-validation/docs/architecture.md) — execution model and limitations.
-- [Roadmap](https://github.com/Lucion-Open-Source/agentkit/blob/feat/f01-001-validation/docs/roadmap.md) — planned milestones and development priorities.
-- [Runnable examples](https://github.com/Lucion-Open-Source/agentkit/tree/feat/f01-001-validation/examples)
-- [Changelog](https://github.com/Lucion-Open-Source/agentkit/blob/feat/f01-001-validation/CHANGELOG.md)
+- [Manifest reference](https://github.com/Lucion-Open-Source/agentkit/blob/main/docs/manifest-reference.md) — field contracts, examples and errors.
+- [Architecture and security boundaries](https://github.com/Lucion-Open-Source/agentkit/blob/main/docs/architecture.md) — execution model and limitations.
+- [Roadmap](https://github.com/Lucion-Open-Source/agentkit/blob/main/docs/roadmap.md) — planned milestones and development priorities.
+- [Runnable examples](https://github.com/Lucion-Open-Source/agentkit/tree/main/examples)
+- [Changelog](https://github.com/Lucion-Open-Source/agentkit/blob/main/CHANGELOG.md)
 - [Contributing guidelines](https://github.com/Lucion-Open-Source/.github/blob/main/CONTRIBUTING.md)
 - [Security policy](https://github.com/Lucion-Open-Source/.github/blob/main/SECURITY.md)
 
