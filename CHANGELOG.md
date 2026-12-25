@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add `--explain` to every CLI check for readable output that names the file, field and fix, including which input could not be read or parsed.
+- Add `inspect*` API functions that return each problem with a JSON Pointer path and message. Existing validators, JSON output and exit codes are unchanged.
+
 - Prepare alpha.1 draft release notes and a documented administrator release checklist.
 - Test source and installed-package behavior across Linux, macOS and Windows on Node 22 and 24 using standard hosted runners.
 
