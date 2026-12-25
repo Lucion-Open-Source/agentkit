@@ -31,4 +31,4 @@ Inspection on December 23: the public repository now has an active default-branc
 - [ ] Verify npm name availability and publishing permissions before any npm release.
 - [ ] Separately approve npm publication before removing `private: true`.
 
-Do not create a tag, publish the package, or claim general availability before all applicable gates are satisfied. Until then, keep the candidate private at the npm package level and use the public GitHub review branch for source preview. No external adoption is claimed.
+Do not create a tag, publish the package, or claim general availability before all applicable gates are satisfied. Until then, keep the candidate private at the npm package level and use the `main` branch for source preview. No external adoption is claimed.
