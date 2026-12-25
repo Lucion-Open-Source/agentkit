@@ -64,6 +64,17 @@ If the context references a different task, for example:
 {"ok":false,"diagnostics":[{"source":"context","code":"TASK_ID_MISMATCH"}]}
 ```
 
+Add `--explain` to any check to see where each problem is and how to fix it:
+
+```sh
+node bin/cli.mjs workflow --explain AGENTS.md task.json context.json handoff.json
+```
+
+```text
+context.json: /references/1/kind must be "file", "url" or "note" [INVALID_REFERENCES]
+handoff.json: /nextAction is required [INVALID_NEXTACTION]
+```
+
 Exit codes: **0** valid, **1** validation failure, **2** invalid command, unreadable file or malformed JSON. Each explicitly supplied input is limited to 1 MiB of valid UTF-8. Use `node bin/cli.mjs --help` for syntax.
 
 ## Programmatic use
@@ -82,7 +93,7 @@ const result = validateTaskManifest({
 console.log(result.ok);
 ```
 
-The experimental API also exports `validateInstructions`, `validateContext`, `validateHandoff` and `validateWorkflow`. The latter returns structured source and diagnostic codes. All four individual validators retain their original string diagnostic arrays.
+The experimental API also exports `validateInstructions`, `validateContext`, `validateHandoff` and `validateWorkflow`. The latter returns structured source and diagnostic codes. All four individual validators retain their original string diagnostic arrays. Matching `inspect*` functions, such as `inspectWorkflow`, return the location and fix for each problem.
 
 ## How it fits into development
 

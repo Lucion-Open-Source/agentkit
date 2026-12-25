@@ -15,7 +15,8 @@ flowchart TD
 
 - `bin/cli.mjs`: opens only explicitly provided paths, inspects the opened descriptor, requires a regular file, bounds reads to 1 MiB per file and rejects malformed UTF-8.
 - `src/cli.ts`: validates arguments and dispatches commands; parse or read failures are reported without printing input contents.
-- `src/validation.ts`, `src/check.ts`, `src/context.ts`, `src/handoff.ts`: individual structural checks.
+- `src/inspect.ts`: the structural checks, reporting each problem with its location and fix. Messages never repeat input content.
+- `src/validation.ts`, `src/check.ts`, `src/context.ts`, `src/handoff.ts`: individual validators, which reduce an inspection to its diagnostic codes.
 - `src/workflow.ts`: combines checks and verifies consistency of valid task identifiers.
 - `src/index.ts`: experimental public API.
 

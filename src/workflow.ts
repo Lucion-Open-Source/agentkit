@@ -1,7 +1,5 @@
-import { validateInstructions } from './validation.js';
-import { validateTaskManifest } from './check.js';
-import { validateContext } from './context.js';
-import { validateHandoff } from './handoff.js';
+import { inspectContext, inspectHandoff, inspectInstructions, inspectTaskManifest } from './inspect.js';
+import type { Issue } from './inspect.js';
 
 export interface WorkflowInput {
   instructions: string;
@@ -17,27 +15,43 @@ export interface WorkflowResult {
   ok: boolean;
   diagnostics: WorkflowDiagnostic[];
 }
+export interface WorkflowIssue extends Issue {
+  source: WorkflowDiagnostic['source'];
+}
+export interface WorkflowInspectionResult {
+  ok: boolean;
+  issues: WorkflowIssue[];
+}
 
-/** Check structural validity and cross-document task identity. Never executes content. */
-export function validateWorkflow(input: WorkflowInput): WorkflowResult {
+/** Locate structural problems and cross-document task identity mismatches. Never executes content. */
+export function inspectWorkflow(input: WorkflowInput): WorkflowInspectionResult {
   const checks = {
-    instructions: validateInstructions(input.instructions),
-    task: validateTaskManifest(input.task),
-    context: validateContext(input.context),
-    handoff: validateHandoff(input.handoff),
+    instructions: inspectInstructions(input.instructions),
+    task: inspectTaskManifest(input.task),
+    context: inspectContext(input.context),
+    handoff: inspectHandoff(input.handoff),
   };
-  const diagnostics: WorkflowDiagnostic[] = [];
+  const issues: WorkflowIssue[] = [];
   for (const source of ['instructions', 'task', 'context', 'handoff'] as const) {
-    for (const code of checks[source].diagnostics) diagnostics.push({ source, code });
+    for (const issue of checks[source].issues) issues.push({ source, ...issue });
   }
   if (checks.task.ok) {
     const id = (input.task as { id: string }).id;
-    if (checks.context.ok && (input.context as { taskId: string }).taskId !== id) {
-      diagnostics.push({ source: 'context', code: 'TASK_ID_MISMATCH' });
-    }
-    if (checks.handoff.ok && (input.handoff as { taskId: string }).taskId !== id) {
-      diagnostics.push({ source: 'handoff', code: 'TASK_ID_MISMATCH' });
+    for (const source of ['context', 'handoff'] as const) {
+      if (checks[source].ok && (input[source] as { taskId: string }).taskId !== id) {
+        issues.push({ source, code: 'TASK_ID_MISMATCH', path: '/taskId', message: 'must exactly match the "id" in the task manifest' });
+      }
     }
   }
-  return { ok: diagnostics.length === 0, diagnostics };
+  return { ok: issues.length === 0, issues };
+}
+
+/** Check structural validity and cross-document task identity. Never executes content. */
+export function validateWorkflow(input: WorkflowInput): WorkflowResult {
+  const { ok, issues } = inspectWorkflow(input);
+  const diagnostics: WorkflowDiagnostic[] = [];
+  for (const { source, code } of issues) {
+    if (!diagnostics.some(seen => seen.source === source && seen.code === code)) diagnostics.push({ source, code });
+  }
+  return { ok, diagnostics };
 }

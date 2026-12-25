@@ -19,7 +19,7 @@ const npm = (args, cwd) => {
 try {
   const [pack] = JSON.parse(npm(['pack', '--ignore-scripts', '--json', '--pack-destination', dir], process.cwd()));
   const paths = pack.files.map(f => f.path);
-  for (const file of ['package.json','README.md','LICENSE','NOTICE','CHANGELOG.md','bin/cli.mjs','dist/cli.js','dist/index.js','dist/index.d.ts','dist/workflow.js','dist/workflow.d.ts','examples/AGENTS.md','examples/task.json','examples/context.json','examples/handoff.json']) {
+  for (const file of ['package.json','README.md','LICENSE','NOTICE','CHANGELOG.md','bin/cli.mjs','dist/cli.js','dist/index.js','dist/index.d.ts','dist/inspect.js','dist/inspect.d.ts','dist/workflow.js','dist/workflow.d.ts','examples/AGENTS.md','examples/task.json','examples/context.json','examples/handoff.json']) {
     assert(paths.includes(file), file);
   }
   for (const path of paths) {
