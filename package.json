@@ -1,6 +1,6 @@
 {
   "name": "@lucion-open-source/agentkit",
-  "version": "0.0.0",
+  "version": "0.1.0-alpha.1",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
@@ -9,9 +9,46 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test"
+    "test": "npm run build && node --test",
+    "test:package": "node scripts/package-acceptance.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3"
-  }
+  },
+  "bin": {
+    "agentkit": "bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "examples",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "description": "Local-first tooling for validating AI agent instructions, task manifests, context and handoffs.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lucion-Open-Source/agentkit.git"
+  },
+  "homepage": "https://github.com/Lucion-Open-Source/agentkit#readme",
+  "bugs": {
+    "url": "https://github.com/Lucion-Open-Source/agentkit/issues"
+  },
+  "keywords": [
+    "agents",
+    "agent-workflows",
+    "validation",
+    "typescript",
+    "cli",
+    "local-first"
+  ]
 }
